@@ -602,7 +602,7 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
         <button class="btn btn-ghost icon-btn ripple" data-act="toggleSound" id="btnSound" title="Suara peringatan" aria-label="Suara peringatan"></button>
         <button class="btn btn-ghost icon-btn ripple" data-act="guide" title="Panduan singkat" aria-label="Panduan singkat">?</button>
         <button class="btn btn-ghost icon-btn ripple" data-act="lockNow" id="btnLock" title="Keluar / Ganti Peran" aria-label="Keluar / Ganti Peran"></button>
-        <button class="btn btn-ghost icon-btn ripple owner-only" data-act="setPinOwner" id="btnPw" title="Ganti Password Pemilik" aria-label="Ganti Password Pemilik"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M14 9l2 2"/></svg></button>
+        <button class="btn btn-soft btn-sm ripple owner-only" data-act="tab" data-tab="pengaturan" title="Pengaturan Perusahaan" aria-label="Pengaturan Perusahaan">⚙️ <span class="hidden sm:inline">Pengaturan</span></button>
         <button class="btn btn-ghost icon-btn ripple owner-only" data-act="reset" id="btnReset" title="Reset Data Awal" aria-label="Reset Data Awal"></button>
       </div>
     </div>
@@ -664,44 +664,6 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
         <p class="text-xs text-slate-500 mb-3">Tunai vs QRIS berdasarkan total penerimaan pada periode terpilih.</p>
         <div class="relative h-64"><canvas id="chPay"></canvas></div>
       </div>
-      <div id="storeCard" class="card owner-only p-5 mt-5 no-print">
-        <h3 class="font-head font-bold text-ink">Pengaturan Toko</h3>
-        <p class="text-xs text-slate-500 mt-0.5 max-w-3xl">Dipakai di struk dan di layar pembayaran QRIS. Hanya Pemilik yang dapat mengubahnya.</p>
-        <div class="grid md:grid-cols-2 gap-3 mt-4">
-          <div class="md:col-span-2"><span class="lbl">Logo Toko</span>
-            <div class="flex gap-3 items-start">
-              <div id="stLogoPrev" class="flex-none flex items-center justify-center" style="width:96px;height:96px;border:1px solid var(--line);border-radius:16px;background:var(--mist);overflow:hidden"></div>
-              <div class="flex-1 min-w-0 space-y-2">
-                <input id="stLogoFile" type="file" accept="image/*" class="input" style="padding:.4rem">
-                <button type="button" class="btn btn-ghost btn-sm ripple" style="min-height:44px" data-act="stLogoClear">Kembalikan logo bawaan</button>
-                <p class="text-[11px] text-slate-500">Gunakan gambar persegi (PNG transparan paling bagus). Logo tampil di header, layar masuk, dan struk.</p>
-              </div>
-            </div>
-          </div>
-          <div class="md:col-span-2"><label class="lbl" for="stName">Nama Toko</label><input id="stName" class="input" maxlength="40" autocomplete="off"><p class="text-[11px] text-slate-500 mt-1">Nama baru langsung tampil di header, layar masuk, dan semua struk.</p></div>
-          <div class="md:col-span-2"><label class="lbl" for="stAddr">Alamat</label><input id="stAddr" class="input" maxlength="90"></div>
-          <div class="md:col-span-2"><label class="lbl" for="stCashiers">Daftar Nama Kasir (pisahkan dengan koma)</label><input id="stCashiers" class="input" maxlength="120" placeholder="Kosong. Ketik nama kasir, pisahkan dengan koma (mis. Sari, Budi)"></div>
-          <div id="taxBox" class="md:col-span-2" role="group" aria-labelledby="taxTitle">
-            <span class="lbl" id="taxTitle">Pajak Otomatis (pajak restoran daerah)</span>
-            <div class="tax-card">
-              <label class="tax-row"><input type="checkbox" id="ppnChk"><span>Aktifkan pajak otomatis di setiap transaksi</span></label>
-              <label class="tax-row"><input type="checkbox" id="taxIncl"><span>Harga menu sudah termasuk pajak</span></label>
-              <label class="tax-row tax-rate"><span>Tarif pajak</span><span class="tax-pct"><input id="pb1In" type="number" min="0" max="100" inputmode="decimal" class="input"><span aria-hidden="true">%</span></span></label>
-            </div>
-            <div id="extraTaxList"></div>
-            <div class="flex flex-wrap gap-2 mt-2"><input id="xtName" class="input" style="flex:1 1 12rem;width:auto" maxlength="30" placeholder="Nama pajak baru" aria-label="Nama pajak baru"><input id="xtRate" type="number" min="0" max="100" inputmode="decimal" class="input" style="width:6rem" placeholder="%" aria-label="Tarif pajak baru (persen)"><button type="button" class="btn btn-soft btn-sm ripple" data-act="taxAdd">Tambah pajak</button></div>
-          </div>
-          <div class="md:col-span-2"><span class="lbl">Gambar QRIS Toko</span>
-            <div class="flex gap-3 items-start">
-              <div id="stQrPrev" class="flex-none" style="width:96px;height:96px;border:1px solid #E1DCD8;border-radius:12px;background:#fff;overflow:hidden"></div>
-              <div class="flex-1 min-w-0 space-y-2">
-                <input id="stQrFile" type="file" accept="image/*" class="input" style="padding:.4rem">
-                <button type="button" class="btn btn-ghost btn-sm ripple" style="min-height:44px" data-act="stQrClear">Hapus QRIS</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
       <div id="kaccCard" class="card owner-only p-5 mt-5 no-print">
         <h3 class="font-head font-bold text-ink">Akun Kasir (username &amp; password)</h3>
         <p class="text-xs text-slate-500 mt-0.5 max-w-3xl">Username kasir diambil dari "Daftar Nama Kasir" di Pengaturan Toko. Atur password masing-masing kasir di sini.</p>
@@ -754,6 +716,53 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
     </section>
 
     <!-- ============ KASIR ============ -->
+    <section id="tab-pengaturan" class="tab hidden owner-only">
+      <div id="storeCard" class="card owner-only p-5 mt-5 no-print">
+        <h3 class="font-head font-bold text-ink">Pengaturan Perusahaan</h3>
+        <p class="text-xs text-slate-500 mt-0.5 max-w-3xl">Dipakai di struk dan di layar pembayaran QRIS. Hanya Pemilik yang dapat mengubahnya.</p>
+        <div class="grid md:grid-cols-2 gap-3 mt-4">
+          <div class="md:col-span-2"><span class="lbl">Logo Toko</span>
+            <div class="flex gap-3 items-start">
+              <div id="stLogoPrev" class="flex-none flex items-center justify-center" style="width:96px;height:96px;border:1px solid var(--line);border-radius:16px;background:var(--mist);overflow:hidden"></div>
+              <div class="flex-1 min-w-0 space-y-2">
+                <input id="stLogoFile" type="file" accept="image/*" class="input" style="padding:.4rem">
+                <button type="button" class="btn btn-ghost btn-sm ripple" style="min-height:44px" data-act="stLogoClear">Kembalikan logo bawaan</button>
+                <p class="text-[11px] text-slate-500">Gunakan gambar persegi (PNG transparan paling bagus). Logo tampil di header, layar masuk, dan struk.</p>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-2"><label class="lbl" for="stName">Nama Toko</label><input id="stName" class="input" maxlength="40" autocomplete="off"><p class="text-[11px] text-slate-500 mt-1">Nama baru langsung tampil di header, layar masuk, dan semua struk.</p></div>
+          <div class="md:col-span-2"><label class="lbl" for="stAddr">Alamat</label><input id="stAddr" class="input" maxlength="90"></div>
+          <div><label class="lbl" for="stPhone">No. HP</label><input id="stPhone" type="tel" class="input" maxlength="30" placeholder="0812-3456-7890"></div>
+          <div><label class="lbl" for="stEmail">Email</label><input id="stEmail" type="email" class="input" maxlength="80" placeholder="halo@kedai.com"></div>
+          <div class="md:col-span-2"><label class="lbl" for="stDisc">Diskon semua transaksi (%)</label><input id="stDisc" type="number" min="0" max="100" inputmode="decimal" class="input" style="max-width:10rem"><p class="text-[11px] text-slate-500 mt-1">Isi 0 untuk mematikan. Promo per menu tetap diatur di tab Promo.</p></div>
+          <div class="md:col-span-2"><label class="lbl" for="stCashiers">Daftar Nama Kasir (pisahkan dengan koma)</label><input id="stCashiers" class="input" maxlength="120" placeholder="Kosong. Ketik nama kasir, pisahkan dengan koma (mis. Sari, Budi)"></div>
+          <div id="taxBox" class="md:col-span-2" role="group" aria-labelledby="taxTitle">
+            <span class="lbl" id="taxTitle">Pajak Otomatis (pajak restoran daerah)</span>
+            <div class="tax-card">
+              <label class="tax-row"><input type="checkbox" id="ppnChk"><span>Aktifkan pajak otomatis di setiap transaksi</span></label>
+              <label class="tax-row"><input type="checkbox" id="taxIncl"><span>Harga menu sudah termasuk pajak</span></label>
+              <label class="tax-row tax-rate"><span>Tarif pajak</span><span class="tax-pct"><input id="pb1In" type="number" min="0" max="100" inputmode="decimal" class="input"><span aria-hidden="true">%</span></span></label>
+            </div>
+            <div id="extraTaxList"></div>
+            <div class="flex flex-wrap gap-2 mt-2"><input id="xtName" class="input" style="flex:1 1 12rem;width:auto" maxlength="30" placeholder="Nama pajak baru" aria-label="Nama pajak baru"><input id="xtRate" type="number" min="0" max="100" inputmode="decimal" class="input" style="width:6rem" placeholder="%" aria-label="Tarif pajak baru (persen)"><button type="button" class="btn btn-soft btn-sm ripple" data-act="taxAdd">Tambah pajak</button></div>
+          </div>
+          <div class="md:col-span-2"><span class="lbl">Gambar QRIS Toko</span>
+            <div class="flex gap-3 items-start">
+              <div id="stQrPrev" class="flex-none" style="width:96px;height:96px;border:1px solid #E1DCD8;border-radius:12px;background:#fff;overflow:hidden"></div>
+              <div class="flex-1 min-w-0 space-y-2">
+                <input id="stQrFile" type="file" accept="image/*" class="input" style="padding:.4rem">
+                <button type="button" class="btn btn-ghost btn-sm ripple" style="min-height:44px" data-act="stQrClear">Hapus QRIS</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card owner-only p-5 mt-5 no-print">
+        <h3 class="font-head font-bold text-ink">Password Pemilik</h3>
+        <button type="button" class="btn btn-primary ripple mt-3" style="min-height:48px" data-act="setPinOwner">Ganti Password Pemilik</button>
+      </div>
+    </section>
     <section id="tab-promo" class="tab hidden"></section>
     <section id="tab-kasir" class="tab hidden">
       <details id="kasirStok" class="card p-4 mb-4 no-print">
@@ -1431,6 +1440,9 @@ function normStore(o) {
   s.promos = s.promos.filter(p => p && p.type !== 'member'); delete s.members; // fitur member dihapus
   s.pb1 = s.pb1 >= 0 && s.pb1 <= 100 ? +s.pb1 : 10;
   s.qris = typeof s.qris === 'string' ? s.qris : '';
+  s.phone = typeof s.phone === 'string' ? s.phone : '';
+  s.email = typeof s.email === 'string' ? s.email : '';
+  s.discPct = Math.min(100, Math.max(0, +s.discPct || 0));
   s.logo = typeof s.logo === 'string' && /^data:image\//.test(s.logo) ? s.logo : '';
   s.name = (typeof s.name === 'string' && s.name.trim()) ? s.name.trim().slice(0, 40) : STORE0.name;
   s.extraTax = (Array.isArray(s.extraTax) ? s.extraTax : []).map(x => ({ name: String(x && x.name || '').trim().slice(0, 30), rate: +(x && x.rate) })).filter(x => x.name && x.rate > 0 && x.rate <= 100);
@@ -2124,7 +2136,7 @@ function render() {
   renderStokKasir();
   if (!role) return;
   renderChrome();
-  ({ dashboard: renderDashboard, kasir: renderKasir, stok: renderStok, keuangan: renderKeuangan, simulasi: renderSimulasi, pantau: renderPantau, promo: renderPromo })[state.settings.tab]();
+  ({ dashboard: renderDashboard, kasir: renderKasir, stok: renderStok, keuangan: renderKeuangan, simulasi: renderSimulasi, pantau: renderPantau, promo: renderPromo, pengaturan: renderStoreCard })[state.settings.tab]();
   animNext = false;
   observeReveals($('#tab-' + state.settings.tab));
 }
@@ -2382,7 +2394,7 @@ document.addEventListener('submit', e => {
 
 function cartTotals() {
   cartPpn = !!stx().taxOn; // diatur Pemilik
-  if (role !== 'pemilik') cartDisc = 0;
+  cartDisc = stx().discPct || 0; // diatur Pemilik
   const pr = cartPromo(), lines = [...cart, ...pr.gifts];
   const hpp = lines.reduce((s, l) => s + lineHpp(getMenu(l.menuId), l) * l.qty, 0);
   const tx = buildTx([{ price:pr.gross, qty:1, hpp }], cartDisc, cartPpn, '', '', stx().pb1, pr.promoDisc, stx().taxIncl, stx().extraTax);
@@ -2491,7 +2503,7 @@ function renderStoreCard() {
   const st = state.settings.store, f = (id, v) => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v; };
   $('#extraTaxList').innerHTML = (st.extraTax || []).map((x, k) => `<div class="flex items-center gap-2 mt-2 text-sm"><span class="flex-1 min-w-0">${esc(x.name)} (${x.rate}%)</span><button type="button" class="btn btn-danger btn-sm" data-act="taxDel" data-i="${k}" aria-label="Hapus pajak ${esc(x.name)}">Hapus</button></div>`).join('');
   $('#ppnChk').checked = !!st.taxOn; $('#taxIncl').checked = !!st.taxIncl; f('pb1In', st.pb1);
-  f('stName', st.name); f('stAddr', st.address); f('stCashiers', st.cashiers.join(', '));
+  f('stName', st.name); f('stAddr', st.address); f('stPhone', st.phone || ''); f('stEmail', st.email || ''); f('stDisc', st.discPct || 0); f('stCashiers', st.cashiers.join(', '));
   const lp = $('#stLogoPrev'); if (lp) lp.innerHTML = logo(80);
   const pv = $('#stQrPrev'); if (pv) pv.innerHTML = st.qris ? `<img src="${esc(st.qris)}" alt="QRIS toko" style="width:100%;height:100%;object-fit:contain">` : '<div class="text-[11px] text-slate-400 text-center p-2">Belum ada QRIS</div>';
 }
@@ -3122,7 +3134,7 @@ document.addEventListener('click', e => {
     case 'pay': openPay(); break;
     case 'payClose': closePay(); break;
     case 'payMethod': payMethod = t.dataset.v; payOk = false; renderPay(); break;
-    case 'goStore': closePay(); setTab('dashboard'); setTimeout(() => { const el = $('#storeCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200); break;
+    case 'goStore': closePay(); setTab('pengaturan'); setTimeout(() => { const el = $('#storeCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200); break;
     case 'taxAdd': {
       const name = $('#xtName').value.trim(), rate = +$('#xtRate').value;
       if (!name || !(rate > 0 && rate <= 100)) { toast('Isi nama pajak dan tarif 1–100%.', 'err'); break; }
@@ -3193,6 +3205,9 @@ document.addEventListener('change', e => {
   else if (t.id === 'payOk') { payOk = t.checked; updatePayBtn(); }
   else if (t.id === 'stName') saveStore({ name: t.value.trim() || STORE0.name });
   else if (t.id === 'stAddr') saveStore({ address: t.value.trim() });
+  else if (t.id === 'stPhone') saveStore({ phone: t.value.trim() });
+  else if (t.id === 'stEmail') saveStore({ email: t.value.trim() });
+  else if (t.id === 'stDisc') { if (role === 'pemilik') { saveStore({ discPct: t.value }, 'Diskon disimpan.'); renderCart(); } }
   else if (t.dataset && t.dataset.sched) setSched(state.settings.store.cashiers[+t.dataset.i], { [t.dataset.sched]: t.value });
   else if (t.id === 'stCashiers') { const l = [...new Set(t.value.split(/[,\n]/).map(x => x.trim()).filter(Boolean))].slice(0, 10); saveStore({ cashiers: l }); }
   else if (t.id === 'stQrFile') { handleQrisFile(t.files && t.files[0]); t.value = ''; }
@@ -3631,7 +3646,7 @@ function confirmPay() {
 // bagikan struk
 function receiptText(t) {
   const st = state.settings.store;
-  const L = [...(t.void ? [`*VOID* - ${t.void.reason}`] : []), `*${st.name}*`, 'Modern Coffee & Pastry', st.address, '', `No. Struk: ${t.id}`, `Tanggal: ${dlong(t.date)}`, `Kasir: ${t.cashier || st.cashier}`, ...(t.buyer ? [`Pembeli: ${t.buyer}`] : []), ...(t.orderType ? [`Pesanan: ${t.orderType}`] : []), ...(t.table ? [`No. meja: ${t.table}`] : []), '------------------------'];
+  const L = [...(t.void ? [`*VOID* - ${t.void.reason}`] : []), `*${st.name}*`, 'Modern Coffee & Pastry', st.address, ...[st.phone, st.email].filter(Boolean), '', `No. Struk: ${t.id}`, `Tanggal: ${dlong(t.date)}`, `Kasir: ${t.cashier || st.cashier}`, ...(t.buyer ? [`Pembeli: ${t.buyer}`] : []), ...(t.orderType ? [`Pesanan: ${t.orderType}`] : []), ...(t.table ? [`No. meja: ${t.table}`] : []), '------------------------'];
   t.items.forEach(i => L.push(itemName(i), `  ${i.qty} x ${fmt(i.price)} = ${rp(i.price * i.qty)}`));
   L.push('------------------------', `Subtotal: ${rp(t.gross)}`);
   (t.promos || []).forEach(a => L.push(`${a.name}: -${rp(a.amount)}`));
@@ -4026,7 +4041,7 @@ async function exportExcel() {
     addTbl(sheet('Neraca', (storeName() + ' — Neraca & Penyesuaian Laba')), 'tblNeraca', ['Pos', 'Jumlah'], [...itg.balance, ...itg.profit], [null, RP], [38, 20]);
 
     const stc = state.settings.store, wsS = sheet('Pengaturan Toko', (storeName() + ' — Pengaturan Toko'));
-    addTbl(wsS, 'tblToko', ['Pengaturan', 'Nilai'], [['Nama Toko', stc.name], ['Alamat', stc.address], ['Daftar Kasir', stc.cashiers.join(', ')], ['Kasir Bertugas', stc.cashier], ['Gambar QRIS', stc.qris ? 'Terlampir di bawah' : 'Belum diunggah']], [null, null], [22, 60]);
+    addTbl(wsS, 'tblToko', ['Pengaturan', 'Nilai'], [['Nama Toko', stc.name], ['Alamat', stc.address], ['No. HP', stc.phone || ''], ['Email', stc.email || ''], ['Diskon (%)', stc.discPct || 0], ['Daftar Kasir', stc.cashiers.join(', ')], ['Kasir Bertugas', stc.cashier], ['Gambar QRIS', stc.qris ? 'Terlampir di bawah' : 'Belum diunggah']], [null, null], [22, 60]);
     if (stc.qris) { const im = wb.addImage({ base64: stc.qris, extension: 'jpeg' }); wsS.addImage(im, { tl: { col: 0, row: 10 }, ext: { width: 260, height: 260 } }); }
 
     const buf = await wb.xlsx.writeBuffer();
