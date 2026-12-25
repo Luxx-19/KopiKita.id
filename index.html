@@ -1320,7 +1320,7 @@ const customLogo = () => { const x = getStore(); return x && typeof x.logo === '
 const logoDefault = (size) => `<svg width="${size}" height="${size}" viewBox="4 4 42 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo">${LOGO_INNER}</svg>`;
 const logo = (size = 40) => { const u = customLogo(); return u ? `<img src="${u}" width="${size}" height="${size}" alt="Logo ${esc(storeName())}" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:${Math.round(size * .2)}px;display:block">` : logoDefault(size); };
 const logoLive = (size, cls, pic) => `<span class="logo-live ${cls}"><span class="ll-pic">${pic || logo(size)}<svg class="ll-steam" viewBox="0 0 40 24" fill="none" aria-hidden="true"><path d="M10 22c-6-6 6-10 0-19"/><path d="M20 22c-6-6 6-10 0-19"/><path d="M30 22c-6-6 6-10 0-19"/></svg></span><span class="ll-name">coffee</span></span>`;
-const iconSvg = () => { const u = customLogo(); return u ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#fff"/><image href="${u}" x="56" y="56" width="400" height="400" preserveAspectRatio="xMidYMid meet"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#E2D8CC"/><svg x="96" y="86" width="320" height="335" viewBox="4 4 42 44">${LOGO_INNER}</svg></svg>`; };
+const iconSvg = () => { const u = ''; // ikon tab: logo aplikasi return u ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#fff"/><image href="${u}" x="56" y="56" width="400" height="400" preserveAspectRatio="xMidYMid meet"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#E2D8CC"/><svg x="96" y="86" width="320" height="335" viewBox="4 4 42 44">${LOGO_INNER}</svg></svg>`; };
 
 /* =====================================================================
    1. DATA AWAL (MASTER)
@@ -1930,9 +1930,9 @@ function refreshBrand() {
   const b = $('#lkLogo'); if (b) b.innerHTML = logoLive(84, 'lg', logoDefault(84)); // layar login: selalu logo aplikasi
   const html = nm === 'KopiKita POS' ? 'Kopi<span style="color:#9A6536">Kita</span> POS' : esc(nm);
   $$('[data-brand-name]').forEach(el => { el.innerHTML = el.closest('#lockScreen') ? 'Kopi<span style="color:#9A6536">Kita</span> POS' : html; });
-  document.title = nm + ' \u2014 Sistem Informasi Keuangan, Persediaan & Analisis Bisnis';
+  document.title = 'KopiKita POS \u2014 Sistem Informasi Keuangan, Persediaan & Analisis Bisnis';
   const pt = $('#printTitle'); if (pt) pt.textContent = nm + ' \u2014 Laporan Keuangan';
-  ['apple-mobile-web-app-title', 'application-name'].forEach(n => { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute('content', nm); });
+  ['apple-mobile-web-app-title', 'application-name'].forEach(n => { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute('content', 'KopiKita POS'); });
   if (!first) { clearTimeout(_pwaT); _pwaT = setTimeout(() => { try { setupPWA(); } catch (e) {} }, 700); }
 }
 function refreshOpenReceipt() { const m = $('#receiptModal'); if (curReceipt && m && m.classList.contains('open')) showReceipt(curReceipt); }
@@ -3051,7 +3051,7 @@ function iconPng(size) {
   });
 }
 async function setupPWA() {
-  const nm = storeName();
+  const nm = 'KopiKita POS';
   const svgUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg());
   $('#favicon').href = svgUri;
   try {
