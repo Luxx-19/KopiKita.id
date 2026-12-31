@@ -575,8 +575,11 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
 @media print{.logo-live .ll-steam{display:none}}
 #brandLogo .ll-pic,#brandLogo .ll-name{animation:none!important}
 #brandLogo .ll-steam,#brandLogo .ll-name{display:none}
-.lk-brand{display:flex;align-items:center;justify-content:center;gap:16px;background:#F1E6DB;border-radius:20px;padding:24px 16px 16px;margin-bottom:12px}
-#lockScreen .lk-brand .ll-name{display:none}
+.lk-side{display:none;position:fixed;top:0;bottom:0;width:calc(50% - 270px);align-items:center;justify-content:center;pointer-events:none}
+.lk-left{left:0}
+.lk-right{right:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(40px,5vw,88px);color:#2C1E16}
+.lk-right span{color:#9A6536}
+@media (min-width:1000px){.lk-side{display:flex}}
 </style>
 </head>
 
@@ -1132,10 +1135,12 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
   </div>
 </div>
 <div id="lockScreen" role="dialog" aria-modal="true" aria-label="Kunci aplikasi">
+  <div class="lk-side lk-left" aria-hidden="true"></div>
+  <div class="lk-side lk-right" aria-hidden="true">Kopi<span>Kita</span></div>
   <div class="lk-box">
     <button type="button" id="lkBackTop" class="lk-back" data-act="lkUp" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Kembali</span></button>
-    <div class="lk-brand"><div id="lkLogo" class="flex justify-center"></div>
-    <h1 data-brand-name class="font-head font-extrabold text-3xl text-ink">Kopi<span style="color:#9A6536">Kita</span></h1></div>
+    <div id="lkLogo" class="flex justify-center"></div>
+    <h1 data-brand-name class="font-head font-extrabold text-2xl text-ink mt-2">Kopi<span style="color:#9A6536">Kita</span></h1>
     <p id="lkSub" class="text-sm text-slate-500">Pilih peran untuk masuk.</p>
     <div class="seg" id="lkRole"><button type="button" data-act="lkRole" data-v="kasir">Kasir</button><button type="button" data-act="lkRole" data-v="keuangan">Keuangan</button><button type="button" data-act="lkRole" data-v="pemilik">Pemilik</button></div>
     <div id="lkCash" class="mt-3 text-left" hidden></div>
@@ -1931,6 +1936,7 @@ function refreshBrand() {
   if (key === _brandKey) return;
   _brandKey = key;
   const a = $('#brandLogo'); if (a) a.innerHTML = logoLive(34, 'sm');
+  const l = $('.lk-left'); if (l) l.innerHTML = logoDefault(220);
   const b = $('#lkLogo'); if (b) b.innerHTML = logoLive(84, 'lg', logoDefault(84)); // layar login: selalu logo aplikasi
   const html = nm === 'KopiKita' ? 'Kopi<span style="color:#9A6536">Kita</span>' : esc(nm);
   $$('[data-brand-name]').forEach(el => { el.innerHTML = el.closest('#lockScreen') ? 'Kopi<span style="color:#9A6536">Kita</span>' : html; });
