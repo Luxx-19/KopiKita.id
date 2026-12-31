@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KopiKita POS — Sistem Informasi Keuangan, Persediaan & Analisis Bisnis</title>
-<meta name="description" content="Prototipe sistem informasi keuangan, manajemen persediaan, dan analisis bisnis (What-If Analysis) untuk kedai kopi modern KopiKita POS.">
+<title>KopiKita — Sistem Informasi Keuangan, Persediaan & Analisis Bisnis</title>
+<meta name="description" content="Prototipe sistem informasi keuangan, manajemen persediaan, dan analisis bisnis (What-If Analysis) untuk kedai kopi modern KopiKita.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="KopiKita POS">
-<meta name="application-name" content="KopiKita POS">
+<meta name="apple-mobile-web-app-title" content="KopiKita">
+<meta name="application-name" content="KopiKita">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" id="favicon" href="data:,">
 <link rel="apple-touch-icon" id="appleIcon" href="data:,">
@@ -573,6 +573,10 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
 @keyframes kkHop{0%,100%{transform:translateY(0) scale(1)}15%{transform:scale(1.08,.9)}35%{transform:translateY(-9px) rotate(-9deg) scale(.96,1.05)}55%{transform:translateY(-4px) rotate(8deg)}70%{transform:scale(1.06,.93)}82%{transform:rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.kk-cup,.kk-st,.logo-live .ll-pic,.logo-live .ll-steam path{animation:none!important}}
 @media print{.logo-live .ll-steam{display:none}}
+#brandLogo .ll-pic,#brandLogo .ll-name{animation:none!important}
+#brandLogo .ll-steam,#brandLogo .ll-name{display:none}
+.lk-brand{display:flex;align-items:center;justify-content:center;gap:16px;background:#F1E6DB;border-radius:20px;padding:24px 16px 16px;margin-bottom:12px}
+#lockScreen .lk-brand .ll-name{display:none}
 </style>
 </head>
 
@@ -583,10 +587,10 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
   <!-- ============ HEADER ============ -->
   <header class="glass sticky top-0 z-40 no-print">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <button class="flex items-center gap-2.5 border-0 bg-transparent cursor-pointer p-0" data-act="tab" data-tab="dashboard" aria-label="Beranda KopiKita POS">
+      <button class="flex items-center gap-2.5 border-0 bg-transparent cursor-pointer p-0" data-act="tab" data-tab="dashboard" aria-label="Beranda KopiKita">
         <span id="brandLogo" class="block"></span>
         <span class="text-left leading-tight">
-          <span data-brand-name class="block font-head font-extrabold text-[1.12rem] text-ink tracking-tight">Kopi<span style="color:#9A6536">Kita</span> POS</span>
+          <span data-brand-name class="block font-head font-extrabold text-[1.12rem] text-ink tracking-tight">Kopi<span style="color:#9A6536">Kita</span></span>
           <span class="hidden sm:block text-[10.5px] text-slate-500 font-medium -mt-0.5">Keuangan · Persediaan · Analisis</span>
         </span>
       </button>
@@ -882,7 +886,7 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
     <!-- ============ KEUANGAN ============ -->
     <section id="tab-keuangan" class="tab hidden">
       <div class="print-only mb-4">
-        <div id="printTitle" class="font-head font-extrabold text-2xl">KopiKita POS — Laporan Keuangan</div>
+        <div id="printTitle" class="font-head font-extrabold text-2xl">KopiKita — Laporan Keuangan</div>
         <div id="printPeriod" class="text-sm text-slate-600"></div>
       </div>
       <div class="mt-5 flex flex-wrap items-end justify-between gap-3 no-print">
@@ -1130,8 +1134,8 @@ header.glass>div>#jamWidget+#roleTag{margin-left:.5rem}
 <div id="lockScreen" role="dialog" aria-modal="true" aria-label="Kunci aplikasi">
   <div class="lk-box">
     <button type="button" id="lkBackTop" class="lk-back" data-act="lkUp" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Kembali</span></button>
-    <div id="lkLogo" class="flex justify-center"></div>
-    <h1 data-brand-name class="font-head font-extrabold text-2xl text-ink mt-2">Kopi<span style="color:#9A6536">Kita</span> POS</h1>
+    <div class="lk-brand"><div id="lkLogo" class="flex justify-center"></div>
+    <h1 data-brand-name class="font-head font-extrabold text-3xl text-ink">Kopi<span style="color:#9A6536">Kita</span></h1></div>
     <p id="lkSub" class="text-sm text-slate-500">Pilih peran untuk masuk.</p>
     <div class="seg" id="lkRole"><button type="button" data-act="lkRole" data-v="kasir">Kasir</button><button type="button" data-act="lkRole" data-v="keuangan">Keuangan</button><button type="button" data-act="lkRole" data-v="pemilik">Pemilik</button></div>
     <div id="lkCash" class="mt-3 text-left" hidden></div>
@@ -1315,7 +1319,7 @@ const LOGO_INNER =
   '<path class="kk-st" d="M6 2v2"/><path class="kk-st" d="M10 2v2"/><path class="kk-st" d="M14 2v2"/></g>';
 const getStore = () => (typeof state !== 'undefined' && state && state.settings && state.settings.store) || null;
 const oldName = n => !n || /aether/i.test(n) || n.trim() === 'KopiKita';
-const storeName = () => { const x = getStore(); if (!x) return 'KopiKita POS'; if (oldName(String(x.name || ''))) x.name = 'KopiKita POS'; return String(x.name).trim(); };
+const storeName = () => { const x = getStore(); if (!x) return 'Kopi Angkasa'; const n = String(x.name || '').trim(); if (!n || n === 'KopiKita' || n === 'KopiKita POS' || oldName(n)) x.name = 'Kopi Angkasa'; return String(x.name).trim(); };
 const customLogo = () => { const x = getStore(); return x && typeof x.logo === 'string' && /^data:image\//.test(x.logo) ? x.logo : ''; };
 const logoDefault = (size) => `<svg width="${size}" height="${size}" viewBox="4 4 42 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo">${LOGO_INNER}</svg>`;
 const logo = (size = 40) => { const u = customLogo(); return u ? `<img src="${u}" width="${size}" height="${size}" alt="Logo ${esc(storeName())}" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:${Math.round(size * .2)}px;display:block">` : logoDefault(size); };
@@ -1429,7 +1433,7 @@ const DISCS = [0, 10, 15];
    ===================================================================== */
 let state;
 
-const STORE0 = { name: 'KopiKita POS', address: 'Jl. Awan Biru No. 7, Jakarta', cashiers: ['Dimas', 'Alya'], cashier: 'Dimas', qris: '', logo: '' };
+const STORE0 = { name: 'Kopi Angkasa', address: 'Jl. Awan Biru No. 7, Jakarta', cashiers: ['Dimas', 'Alya'], cashier: 'Dimas', qris: '', logo: '' };
 function normStore(o) {
   const s = Object.assign({}, STORE0, o || {});
   s.cashiers = Array.isArray(s.cashiers) ? s.cashiers.slice() : STORE0.cashiers.slice();
@@ -1928,11 +1932,11 @@ function refreshBrand() {
   _brandKey = key;
   const a = $('#brandLogo'); if (a) a.innerHTML = logoLive(34, 'sm');
   const b = $('#lkLogo'); if (b) b.innerHTML = logoLive(84, 'lg', logoDefault(84)); // layar login: selalu logo aplikasi
-  const html = nm === 'KopiKita POS' ? 'Kopi<span style="color:#9A6536">Kita</span> POS' : esc(nm);
-  $$('[data-brand-name]').forEach(el => { el.innerHTML = el.closest('#lockScreen') ? 'Kopi<span style="color:#9A6536">Kita</span> POS' : html; });
-  document.title = 'KopiKita POS \u2014 Sistem Informasi Keuangan, Persediaan & Analisis Bisnis';
+  const html = nm === 'KopiKita' ? 'Kopi<span style="color:#9A6536">Kita</span>' : esc(nm);
+  $$('[data-brand-name]').forEach(el => { el.innerHTML = el.closest('#lockScreen') ? 'Kopi<span style="color:#9A6536">Kita</span>' : html; });
+  document.title = 'KopiKita \u2014 Sistem Informasi Keuangan, Persediaan & Analisis Bisnis';
   const pt = $('#printTitle'); if (pt) pt.textContent = nm + ' \u2014 Laporan Keuangan';
-  ['apple-mobile-web-app-title', 'application-name'].forEach(n => { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute('content', 'KopiKita POS'); });
+  ['apple-mobile-web-app-title', 'application-name'].forEach(n => { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute('content', 'KopiKita'); });
   if (!first) { clearTimeout(_pwaT); _pwaT = setTimeout(() => { try { setupPWA(); } catch (e) {} }, 700); }
 }
 function refreshOpenReceipt() { const m = $('#receiptModal'); if (curReceipt && m && m.classList.contains('open')) showReceipt(curReceipt); }
@@ -3051,7 +3055,7 @@ function iconPng(size) {
   });
 }
 async function setupPWA() {
-  const nm = 'KopiKita POS';
+  const nm = 'KopiKita';
   const svgUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg());
   $('#favicon').href = svgUri;
   try {
@@ -3070,7 +3074,7 @@ async function setupPWA() {
   } catch (e) { /* PWA bersifat opsional */ }
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#btnInstall').classList.remove('hidden'); });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; $('#btnInstall').classList.add('hidden'); toast('KopiKita POS berhasil dipasang.', 'ok'); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; $('#btnInstall').classList.add('hidden'); toast('KopiKita berhasil dipasang.', 'ok'); });
 
 /* =====================================================================
    13. EVENT
@@ -3905,8 +3909,8 @@ function restoreFrom(file) {
   fr.onerror = () => toast('Gagal membaca file backup.', 'err');
   fr.onload = () => {
     let s;
-    try { const j = JSON.parse(fr.result); s = j && j.data ? j.data : j; } catch (e) { toast('File bukan backup KopiKita POS yang valid.', 'err'); return; }
-    if (!(s && s.v === 1 && Array.isArray(s.ings) && Array.isArray(s.menus) && Array.isArray(s.tx) && s.settings)) { toast('File bukan backup KopiKita POS yang valid.', 'err'); return; }
+    try { const j = JSON.parse(fr.result); s = j && j.data ? j.data : j; } catch (e) { toast('File bukan backup KopiKita yang valid.', 'err'); return; }
+    if (!(s && s.v === 1 && Array.isArray(s.ings) && Array.isArray(s.menus) && Array.isArray(s.tx) && s.settings)) { toast('File bukan backup KopiKita yang valid.', 'err'); return; }
     if (!confirm('Restore data dari "' + file.name + '"?\n\nSeluruh data di perangkat ini akan DIGANTI dengan isi file backup.')) return;
     s.purchases = s.purchases || []; s.expenses = s.expenses || [];
     s.settings = Object.assign({ openingCash: 0, sound: true, tab: 'dashboard', period: '30', sim: null }, s.settings);
@@ -3934,7 +3938,7 @@ async function exportAbsen() {
     toast('Pustaka Excel belum termuat (butuh internet). Absensi diekspor sebagai CSV.', 'warn', 4200); return;
   }
   try {
-    const wb = new ExcelJS.Workbook(); wb.creator = 'KopiKita POS'; wb.created = new Date();
+    const wb = new ExcelJS.Workbook(); wb.creator = 'KopiKita'; wb.created = new Date();
     const xd = d => { d = new Date(d); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), 0)); };
     const head = (ws, t) => { ws.getCell('A1').value = t; ws.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FF52473E' } }; ws.getCell('A2').value = 'Diekspor: ' + dlong(new Date()); ws.getCell('A2').font = { italic: true, color: { argb: 'FF7F7770' } }; };
     const tbl = (ws, name, cols, rows) => ws.addTable({ name, ref: 'A4', headerRow: true, totalsRow: false, style: { theme: 'TableStyleMedium2', showRowStripes: true }, columns: cols.map(n => ({ name: n, filterButton: true })), rows });
@@ -3969,7 +3973,7 @@ async function exportExcel() {
   if (!window.ExcelJS) { toast('Pustaka Excel belum termuat (butuh internet). Mengekspor sebagai CSV…', 'warn', 4200); exportCSV(); return; }
   try {
     const p = state.settings.period, c = compute(p), lbl = periodLabel(p);
-    const wb = new ExcelJS.Workbook(); wb.creator = 'KopiKita POS'; wb.created = new Date();
+    const wb = new ExcelJS.Workbook(); wb.creator = 'KopiKita'; wb.created = new Date();
     const RP = '_("Rp"* #,##0_);_("Rp"* \\(#,##0\\);_("Rp"* "-"_);_(@_)';
     const PC = '0%', DT = 'dd/mm/yyyy hh:mm', DD = 'dd/mm/yyyy', NUM = '#,##0';
     const xd = d => { d = new Date(d); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds())); };
@@ -4522,7 +4526,7 @@ Object.assign(window, { setLateTol, saveFinAcc, deleteFinAcc, refreshJurnal, add
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="cloudSync">
-/* Sinkronisasi KopiKita POS <-> Supabase */
+/* Sinkronisasi KopiKita <-> Supabase */
 (() => {
 'use strict';
 const URL_ = 'https://htghtwideweulbqxtbvc.supabase.co';
